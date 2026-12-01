@@ -1,3 +1,8 @@
+## Release 1.144.0
+
+* Added support for structured call notes
+* Made the Safety Screening Actions button more prominent so it is easier to find
+
 ## Release 1.143.0
 
 * Added support for sending call notes to the agent who transferred a call, covering their part of the call

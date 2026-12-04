@@ -1,6 +1,64 @@
 ### Minor release 1.144.0 is scheduled for 11/29/2026 between 10:00pm and 1:00am US Central Time
 
-TBD ...
+New or changed functionality:
+* MST-1905	Added a member card (metadata and AI insights) as the member overview, and reorganized the member detail page around the member instead of the campaign
+* MST-1829	Added an insight dashboard for members and providers
+* BST-413	API: Added AIVR Session Jobs - backend jobs that run steps on an AIVR session (first step type: transcribeMeeting)
+* BST-437	API: Added GET /aivr/job to list AIVR Session Jobs across sessions
+* BST-406	API: AIVR session recordings now include the recording's data object id (recordingUuid)
+* BST-407	API: Each leg's channel of an AIVR session recording is now also stored as a mono data object (recordings[].channelRecordingUuid)
+* BST-405	API: The AIVR session now returns realTimeSaSessionWebsocketUrl, the results websocket of its real-time speech analytics session
+* BST-523	API: The SIP response headers of a transfer leg are now available in the AIVR variable transfer_sip_response_headers
+* MST-1762	API: Resolve redaction issues with special cases of CC and CVV (in particular Spanish)
+* BST-530	Call notes: Agents now receive either the voicebot's notes or the AI-generated summary, never both
+* BE-6532	Copilot: Improved the Safety Screening Actions button for a better user experience
+* BST-543	Forerunner webhook: Added an optional necCallId parameter
+* MST-1797	Outbound campaigns now detect the language automatically and switch to it (voicemail, call screening)
+* BE-6488	Phone Assessment: Coordinators can now name a new phone number when choosing "Use a different number"
+* MST-1926	Real-time speech analytics can now generate insights and alerts (for example CPT, grievance) during the call
+* BE-6520	SA: Added a date and time column and corrected repeat call entries on the Call Details page
+* BST-478	SA: Added GET /sa/call/light - a lightweight call list for today or the last 24 hours, optionally limited to given call ids
+* BE-6507	SA: Added KPI metrics configuration and a corresponding Team Performance dashboard
+* BE-6430	SA: Added segment-aware wording to the Segment Details and Call History pages for better UX
+* BE-6497	SA: Improved the Call and Segment view headers and navigation for a better user experience
+* BST-529	SA: Newly activated accounts now default to invoice billing, and the Billing page is hidden for invoiced accounts
+* BE-6477	SA: Replaced the Recent Calls page with a new Live Calls page
+* BST-382	Telephony Bot App: Added a bypass mode that transfers every call straight to a per-number destination, with no voicebot session or recording
+* MST-1902	The campaign view CSV download now includes the scheduled callback window when filtered by callback-scheduled
+* MST-1949	Voicebot configuration can now set how many requests for an agent each line deflects
+* MST-1923	Voicebots can now hold agent transfers until the caller has attempted verification
+* MST-1719	Voicebots now pass eligibility and claim details for display on Copilot cards
+
+Changes related to Security:
+* BST-392	Fixed a published language model of another account being readable by its id
+* BST-393	Fixed Admin and Owner users being able to list other accounts' shares
+
+Changes related to Integrity of Processing (fixes):
+* BST-408	API: Fix - GET /telco/numbers for Telnyx returned an error instead of an empty list when an area code had no numbers
+* BST-409	API: Fix - POST /asr/meeting/search returned a 500 error for a query with ctxSelect=mine and inclPending=true
+* BST-495	Auto-refill: Fix - One wrongly configured account stopped the daily run for all remaining accounts
+* BST-320	Five9 VoiceStream: Fix - A call was ended while the caller waited in a queue, so the audio and transcript of the agents who answered later were lost
+* BST-411	Fix - A space in a Telephony Bot App name broke outbound calls; names are now limited to letters, digits, '-' and '_'
+* BST-412	Fix - An outbound call that failed right after being answered stayed "answered" and its end was never reported
+* MST-1927	Fix - Campaign calls transferred to an agent are now recorded as soon as the transfer happens, without waiting for the call to end
+* MST-1976	Fix - Inbound calls with a hidden or non-numeric caller ID were missing from member matching, the insight charts and the call counts
+* BST-402	Fixed a speaker signature update being rejected when it re-sent the signature's current audio clip
+* BST-441	Fixed login stalling for 15-30 seconds when the billing provider was rate limiting requests
+* BST-398	Fixed the billing statement returning a filtered result to a request without filters
+* BST-396	Fixed the list of active subscriptions showing one blank subscription when the account has none
+* BST-397	Fixed the on-prem billing statement ignoring the requested period and filters
+* QA-3842	SA: Fixed an "Internal Server Error" when saving changes in Modify AIVR App Integration
+* QA-3838	SA: Fixed an error when exporting the QA Audit Report from the Call History page
+* QA-3831	SA: Fixed multiple success notifications appearing when deleting a JWT token on the API Security page
+* QA-3857	SA: Fixed QA form sections limited to selected queues appearing on calls from other queues
+* QA-3837	SA: Fixed the Resolved filter showing unresolved calls in Call History
+* QA-3841	SA: Removed the QA Audit settings popup for users without edit permissions
+* QA-3846	SA: Segment run time hover on the Segment Details page now syncs with playback
+* QA-3847	TA Edge: Removed knowledge base article and support ticket links from the profile menu
+* BE-6482	Voicebot Demo: Fix - No audio was captured on macOS on the live microphone page
+* BST-509	Whisper transfer: Fix - The whisper prompt did not repeat by default although documented to (legB.loop now defaults to true)
+
+All changes affecting Security, Availability, Integrity of Processing, Confidentiality, Privacy are reported as such above. If nothing is reported in the specific category then it means there were no such relevant changes in this release.
 
 ### Minor release 1.143.0 is scheduled for 11/09/2026 between 10:30pm and 1:00am US Central Time
 

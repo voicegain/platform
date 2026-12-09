@@ -1,0 +1,16 @@
+Agent: Do you happen to have a card handy that you can provide the card number for?
+Customer: Oh, the same one that showed up, right?
+Agent: Well, in this case, for security reasons, since it's an order and a purchase, the system requires the card to be entered again. Do you have another card available?
+Customer: I think I have one.
+Agent: OK, if you have it there, please provide the card number.
+Customer: Let's see, it's four one one one, and then one one one one, one one one one, one one one one.
+Agent: Perfect. Please provide the expiration date.
+Customer: Ten twenty-nine.
+Agent: And the security code?
+Customer: Oh, the one on the back. One two three.
+Agent: Great, we'll save that information.
+Customer: I thought it would deduct it from the credit I have there.
+Agent: Sorry, how do you mean?
+Customer: The fifty-eight dollar credit that I have.
+Agent: Oh, no, let me explain. It doesn't work that way for this part, because it's only the taxes, and those do have to be paid. Let me confirm that for you. One last question: is the billing address for that card the same as the shipping address?
+Customer: Yes, it's the same.

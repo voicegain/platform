@@ -1,0 +1,21 @@
+Agente: Muy bien, señora, el número de la tarjeta, por favor.
+Cliente: Espéreme un momentito, joven.
+Agente: Sí, señora.
+Cliente: Lo voy a pagar con la otra cuenta mía, la que está con Discover. OK. Entonces… cuatro, cero…
+Agente: Sí.
+Cliente: Cuatro, cero, uno, dos.
+Agente: Sí.
+Cliente: Ocho, ocho, ocho, ocho.
+Agente: Sí.
+Cliente: Ocho, ocho, ocho, ocho.
+Agente: Sí.
+Cliente: Uno, ocho, ocho, uno.
+Agente: Perfecto. ¿La fecha de expiración?
+Cliente: Cero uno, treinta y uno.
+Agente: ¿Y el código de seguridad?
+Cliente: Cero, tres, ocho.
+Agente: ¿Y el código postal de esa tarjeta?
+Cliente: Es dos, tres, dos, dos, cuatro.
+Agente: Te confirmo el cobro, que sería en este momento de trescientos treinta y tres dólares con veintiocho centavos, para el pago total de un iPhone dieciséis Pro Max color negro. ¿Correcto?
+Cliente: Sí, correcto.
+Agente: Ahorita se está validando. Perfecto. Ya se registra el pago total de ese equipo, quedando en financiamiento solamente…

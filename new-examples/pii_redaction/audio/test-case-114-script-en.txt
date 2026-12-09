@@ -1,0 +1,21 @@
+Agent: Very good ma'am, the card number please.
+Customer: Give me just a moment, young man.
+Agent: Yes ma'am.
+Customer: I'm going to pay with my other account, the one that's with Discover. OK. So then, forty—
+Agent: Yes.
+Customer: Forty twelve.
+Agent: Yes.
+Customer: Eighty-eight eighty-eight.
+Agent: Yes.
+Customer: Eighty-eight eighty-eight.
+Agent: Yes.
+Customer: Eighteen eighty-one.
+Agent: Perfect. The expiration date.
+Customer: Oh one, thirty-one.
+Agent: OK.
+Customer: Oh three eight.
+Agent: And the ZIP code for that card?
+Customer: It's two three two two four.
+Agent: I confirm that the charge at this moment would be three hundred thirty-three dollars and twenty-eight cents as the total payment for a black iPhone sixteen. Correct?
+Customer: Yes, correct.
+Agent: Everything is validating correctly. The payment for that device has been registered, leaving only the financing.

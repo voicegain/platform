@@ -1,0 +1,16 @@
+Agente: Entonces, si tienes por favor ahí a la mano alguna tarjeta, ¿me puedes indicar la numeración de la tarjeta, por favor?
+Cliente: ¿Ah, por la misma que aparecía, no?
+Agente: Eh, bueno, disculpa, en esta ocasión, pues por seguridad, como es una orden, sí, como es una compra, el sistema pide la tarjeta de nuevo. ¿No tendrías alguna disponible por ahí a la mano?
+Cliente: Por ahí tengo una.
+Agente: OK, si quieres, ya que la tienes ahí, indícame la numeración, por favor.
+Cliente: A ver, es esta: cuatro, uno, uno, uno, y luego uno, uno, uno, uno, uno, uno, uno, uno, uno, uno, uno, uno.
+Agente: Perfecto. Indícame la fecha de expiración.
+Cliente: Diez, veintinueve.
+Agente: ¿Y el código de seguridad?
+Cliente: Ah, el de atrás. Uno, dos, tres.
+Agente: Listo, vamos a guardar la información.
+Cliente: Y acá yo pensaba que me lo descontaban del crédito que tengo ahí.
+Agente: ¿Cómo? Disculpa.
+Cliente: Del crédito, los cincuenta y ocho dólares que tengo.
+Agente: Ah, no, te comento: no es así esa parte, porque como son solamente los impuestos, eso sí se paga. Esa parte sí. Igual te confirmo en este momento. Lo que quería preguntar, ya por último: ¿la dirección de facturación de esa tarjeta es la misma que la de envío?
+Cliente: Sí, es la misma

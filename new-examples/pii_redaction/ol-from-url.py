@@ -1,5 +1,11 @@
-import requests, time, os, json, re
+import requests, time, os, json, re, sys
 import configparser
+
+## optional CLI overrides: python ol-from-url.py [inputUrl] [en|es]
+LANG_SETTINGS = {
+    "en": {"asr": ["en-us"], "spelling": "en-US"},
+    "es": {"asr": ["es"], "spelling": "es"},
+}
 
 ## Note: rate-limit (429 code) handling is only partially implemented in this script
 
@@ -12,6 +18,9 @@ JWT = cfg.get(configSection, "JWT")
 urlPrefix = cfg.get(configSection, "URLPREFIX")
 outputFolder = cfg.get("DEFAULT", "OUTPUTFOLDER")
 inputUrl = cfg.get(configSection, "INPUTURL")
+if len(sys.argv) > 1:
+    inputUrl = sys.argv[1]
+lang = sys.argv[2] if len(sys.argv) > 2 else None
 
 print(f"inputUrl: {inputUrl}")
 
@@ -82,12 +91,8 @@ asr_body = {
         ,"formatters" : [
         {
             "type": "digits"
-        }
-        # ,{
-        #     "type": "basic",
-        #     "parameters": {"enabled": "true"}
-        # },
-        , {
+        },
+        {
             "type": "enhanced",
             "parameters": {
                 "CC": True,
@@ -97,10 +102,10 @@ asr_body = {
                 "EMAIL": True
             }
         }
-        # , {
-        #     "type": "profanity",
-        #     "parameters": {"mask": "partial"}
-        # }
+        ,{
+            "type": "profanity",
+            "parameters": {"mask": "partial"}
+        }
         ,{
             "type": "spelling",
             "parameters": {"lang": "en-US"}
@@ -108,13 +113,14 @@ asr_body = {
         ,{
             "type": "redact",
             "parameters": {
-                "CC": "[CC]",
+                "CC": "partial:4",
+                "CVV": "full:2",
                 #"ZIP": "[ZIP]",
                 #"PERSON": "[PERSON]",
                 #"EMAIL" : "[EMAIL]",
                 #"PHONE" : "[PHONE]",
-#                "SSN" : "[SSN]",
-#                "DMY" : "[DMY]"
+                "SSN" : "partial:4"
+                #,"DMY" : "[DMY]"
             }
         }
         ]
@@ -402,6 +408,13 @@ asr_body = {
 
 #### all settings above this line ####
 
+if lang is not None:
+    asr_body["settings"]["asr"]["languages"] = LANG_SETTINGS[lang]["asr"]
+    for f in asr_body["settings"]["formatters"]:
+        if f["type"] == "spelling":
+            f["parameters"]["lang"] = LANG_SETTINGS[lang]["spelling"]
+print(f"languages: {asr_body['settings']['asr']['languages']}")
+
 audio_type = "audio/wav"
 
 output_path = "{}/{}".format(outputFolder, time.strftime("%Y-%m-%d_%H-%M-%S"))
@@ -509,7 +522,8 @@ def process_one_file():
     print("Retrieving transcript using url: {}".format(txt_url), flush=True)
     txt_response = requests.get(txt_url, headers=headers)
     txt_response.encoding = txt_response.apparent_encoding ## << needed to get the encoding correct
-    transcript_text_path = os.path.join(output_path, "{}.txt".format("foo"))
+    transcript_name = os.path.splitext(os.path.basename(inputUrl))[0] or "foo"
+    transcript_text_path = os.path.join(output_path, "{}.txt".format(transcript_name))
     with open(transcript_text_path, 'w',  encoding='utf-8') as file_object:
         file_object.write(txt_response.text)
     print("Save final transcript text to {}".format(transcript_text_path))

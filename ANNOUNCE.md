@@ -1,6 +1,47 @@
 ### Minor release 1.145.0 is scheduled for 12/20/2026 between 11:00pm and 1:00am US Central Time
 
-TBD ...
+New or changed functionality:
+* MST-1990	Added support for using $SUMMARY inside a longer summary prompt to add instructions around the base summary
+* BE-6615	Admin Portal: Added a TTS Voices tab for managing voices and vendor prices
+* BST-591	Audio input WebSockets now send standard WebSocket ping frames as keep-alive instead of a { "ping": ... } text message
+* BE-6464	Copilot: Added support for searching Knowledge Base articles in the AI Assist tab
+* BST-298	Copilot: Improved the live transcript so the first seconds of a call are no longer missed when the Copilot panel connects late
+* BE-6573	Copilot: Live transcript and AI suggestions now stop as soon as the agent transfers a call
+* BE-6597	SA: Added a filter to switch between All Calls and the primary queue on the Team Performance page
+* BE-6587	SA: Added support for assigning primary queues to teams during team creation and editing
+* BE-6579	TA: Create API Token on the Profile page is now disabled once a user has two or more API tokens; deleting a token re-enables it
+* BE-6578	TA: Meeting Bot is temporarily hidden while known issues are being fixed
+* BE-6542	TA: Phone App pairing is no longer offered on the Profile Devices tab
+* BE-6580	TA: The Pricing Plans table on the Account page no longer shows the Enterprise plan column
+* BE-6528	Web Console: Added support for live preview of the agent's Copilot tab in the phone app drawer using sample data or a replay of a past call
+* BE-6623	Web Console: Named Prompts in Business Configuration can now use any available TTS voice
+* BST-622	Web Console: Phone App voices and the account default TTS voice are now checked against the available voices when saved
+* BE-6614	Web Console: Phone Apps voice picker now shows the new voice list with corrected labels
+
+Changes related to Integrity of Processing (fixes):
+* BST-617	AIVR: Fixed after-call speech analytics failing for outbound calls
+* BST-604	AIVR: Fixed after-call speech analytics failing when the caller ID contains a space
+* BE-6539	Copilot: Fix - Call notes now clear automatically after each call without the countdown freezing at 0m 0s
+* BST-606	Copilot: Fixed the previous call's bot data sometimes being shown to the agent after Mark as transferred
+* BST-514	Fixed occasional crashes of the MRCP speech recognition server
+* QA-3884	SA: Added support for resetting the column order on the Call History page
+* QA-3867	SA: Fix - Agent team names are not displayed in the Teams column under the Team Performance Agents section
+* QA-3891	SA: Fix - An error occurred when switching back between Today's Calls and Last 24 Hours after applying filters on the Live Calls page
+* QA-3880	SA: Fix - Column filters on Live Calls now remain applied when navigating back from a call details page
+* QA-3868	SA: Fix - Duplicate colors assigned to data points in the Caller Intent details chart on the Voicebot Dashboard
+* QA-3869	SA: Fix - Duplicate colors assigned to two different topics in the Total Calls By Topic chart on the Insights dashboard
+* QA-3890	SA: Fix - Filters were not cleared or applied correctly when switching between Today's Calls and Last 24 Hours on the Live Calls page
+* QA-3878	SA: Fix - Incorrect agent call counts in the Agents section of the Team Performance page
+* QA-3877	SA: Fix - KPI values overlap in the Summary row of the Overview section on the Team Performance page
+* QA-3888	SA: Fix - The "No results found" message was displayed twice when filtering on the Live Calls page
+* QA-3894	SA: Fix - The Team Performance page failed to load with a 400 Bad Request error
+* QA-3882	SA: Fix - Voicebot duration does not match the audio player duration on the Call Details page
+* BST-624	SA: Fixed agent statistics showing calls without an agent as an extra agent with no name
+* BST-605	SA: Fixed call search failing when the search text starts with a symbol, such as "# 1234567"
+* BST-625	SA: Fixed whisper transfer calls showing an agent with no name until the call finished processing
+* QA-3885	Web Console: Fix - Timeline start time text overlaps and is clipped on the Transcript Details page
+
+All changes affecting Security, Availability, Integrity of Processing, Confidentiality, Privacy are reported as such above. If nothing is reported in the specific category then it means there were no such relevant changes in this release.
 
 ### Minor release 1.144.0 is scheduled for 11/29/2026 between 10:00pm and 1:00am US Central Time
 
